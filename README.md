@@ -9,7 +9,7 @@ Die Demo rechnet das **Constraint** und die **effektive Größe** nach Burt am E
 
 ## Kernfrage
 
-**Ist ein Makler mehr als ein Knoten mit vielen Kontakten, und wann tragen Burts und Granovetters Aussagen?** Der Gesamtplan formulierte die Frage als „Brücken als Informationsvorteil“; die Vormessung widerlegte diesen Hook (siehe unten), die Kernfrage wurde mit Freigabe des Einzelplans umgestellt.
+**Ist ein Makler mehr als ein Knoten mit vielen Kontakten, und wann gelten Burts und Granovetters Aussagen?** Der Gesamtplan formulierte die Frage als „Brücken als Informationsvorteil“; die Vormessung widerlegte diesen Hook (siehe unten), die Kernfrage wurde mit Freigabe des Einzelplans umgestellt.
 
 ## Befunde und Korrekturen gegenüber dem Plan
 

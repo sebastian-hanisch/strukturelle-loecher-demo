@@ -374,7 +374,7 @@ def diversity_stats(n, c=C.DIVERSITY_C, seeds=C.LIVE_SEEDS) -> dict:
 
 
 def verdict_diversity(stats: dict) -> tuple[str, str]:
-    """Verdikt zu E5: trägt ein niedriges Constraint bei gleichem Grad vielfältigere Nachbarschaft?"""
+    """Verdikt zu E5: zeigt ein niedriges Constraint bei gleichem Grad vielfältigere Nachbarschaft?"""
     part = stats["ent_cons_deg"]
     if math.isnan(part):
         return "warning", "Die partielle Korrelation ist in diesem Netz nicht definiert."

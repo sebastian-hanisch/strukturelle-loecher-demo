@@ -114,7 +114,7 @@ st.markdown(
     """
 **Drittes Stück** der Reihe „Netzwerkanalyse“, im Struktur-Arm die **soziale Lesart der Brücken** aus der [Brücken-Demo](https://sebastianhanisch-bridges-demo.streamlit.app/): dort fällt ein Netz bei Ausfall einer Kante auseinander, hier geht es um Betriebe, die zwischen Gruppen vermitteln, die einander sonst nicht kennen. Ein Netz von Subunternehmern und Lieferanten zeigt, wie **Burt** einen solchen **Makler** misst (Constraint, effektive Größe) und wie **Granovetter** „schwache Bindungen“ fasst (Kanten ohne gemeinsame Bekannte). Anders als die Fall-Demos zeigt diese Demo **ein** Maß an einem wachsenden Beispiel.
 
-Die Kernfrage: **Ist ein Makler mehr als ein Knoten mit vielen Kontakten, und wann tragen Burts und Granovetters Aussagen?** Wählen Sie unten einen Knoten: die Demo rechnet sein Constraint Schritt für Schritt vor.
+Die Kernfrage: **Ist ein Makler mehr als ein Knoten mit vielen Kontakten, und wann gelten Burts und Granovetters Aussagen?** Wählen Sie unten einen Knoten: die Demo rechnet sein Constraint Schritt für Schritt vor.
 
 Weiter unten: fünf Experimente (**🔬**), der Abschnitt **🚧 Wo die Annahmen enden** und der Expander **📐 Mathematische Formulierung**.
 """
