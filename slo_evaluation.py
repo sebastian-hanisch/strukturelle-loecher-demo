@@ -275,7 +275,7 @@ def verdict_granovetter(rows: list[dict]) -> tuple[str, str]:
         return "warning", "Zu wenige Netze mit Kanten innerhalb und zwischen den Verbünden."
     first, last = valid[0], valid[-1]
     listing = ", ".join(f"c = {r['c']}: {de(r['auc'], 2)}" for r in valid)
-    return "info", (f"Die Güte (AUC), mit der „keine gemeinsamen Nachbarn“ eine Kante **zwischen** Verbünden erkennt, steigt mit der Dreiecksdichte: {listing}. "
+    return "info", (f"Die Güte (AUC), mit der eine **kleine Überlappung** eine Kante **zwischen** Verbünden erkennt, steigt mit der Dreiecksdichte: {listing}. "
                     f"Bei c = {first['c']} haben {de(100 * first['zero_inner'], 0)} % der Kanten **innerhalb** eines Verbunds keinen gemeinsamen Nachbarn, bei c = {last['c']} nur {de(100 * last['zero_inner'], 0)} % "
                     f"(zwischen den Verbünden {de(100 * last['zero_between'], 0)} %). Echte Brücken sind selten (Anteil der Kanten {de(100 * last['bridge_share'], 1)} %).")
 

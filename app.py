@@ -305,14 +305,14 @@ st.markdown(
     """
 | Annahme | Was passiert, wenn sie verletzt ist | Wer setzt an |
 |---|---|---|
-| **Ungewichtet, ungerichtet** | Burt rechnet mit Gewichten (Zeit, Umsatz): das gewichtete Constraint ist ein anderer Wert. Hier zählt jeder Kontakt gleich, Granovetters „Stärke“ ist nur die Struktur (Überlappung), nicht die Dauer oder Häufigkeit. | – |
+| **Ungewichtet, ungerichtet** | Burt rechnet mit Gewichten: das gewichtete Constraint ist ein anderer Wert. Hier zählt jeder Kontakt gleich, Granovetters „Stärke“ ist nur die Struktur (Überlappung), nicht die Dauer oder Häufigkeit. | – |
 | **Blätter zählen als Löcher** | Ein Hub mit drei Kontakten, die sonst niemanden kennen, hat im Makler-Beispiel ein *kleineres* Constraint als der Makler zwischen drei Verbünden: das Maß unterscheidet nicht, ob die Kontakte etwas wert sind. | – |
 | **Synthetische Netze mit bekannten Verbünden** | „Verbund“ ist die geplante Einteilung des Generators. In echten Netzen gibt es keine Wahrheit; die Zahlen gelten für diese Netztypen bei diesen Größen (Median über feste Netze). | Stück 2 (Blockmodell) |
 | **Rangkorrelation bei vielen gleichen Graden** | Im Gitter und im Ring haben rund drei Viertel der Knoten denselben Grad: Rangkorrelationen und Top-5-%-Mengen hängen dann an Gleichständen (Regel: kleinere Knotennummer) und sind unscharf. Die Demo meldet es. | – |
 | **Ausbreitung: SI mit gleicher Wahrscheinlichkeit** | Der Informationsvorsprung ist ein Modellbefund (jeder Kontakt gleich wahrscheinlich, keine Verzögerung, keine Gegenkräfte). Er sagt nichts über echte Nachrichten. | Stück 5, Stück 13 |
 | **Link-Netz als Sonderfall** | Seiten und Demos verlinken sich nach Navigationsregeln, nicht nach Beziehungen. Es dient als Prüfstein, nicht als Beleg für soziale Netze. | – |
-| **Kausalität** | Ob Makler tatsächlich mehr Erfolg haben, zeigen Experimente an echten Personen, nicht diese Messungen. Rajkumar u. a. (2022) fanden bei LinkedIn einen umgekehrt U-förmigen Zusammenhang zwischen Bindungsstärke und Stellenvermittlung, der von der Branche abhängt; die Demo bildet das **nicht** nach. | – |
-| **Kritik am Constraint** | Eine Arbeit von 2024 (Strategy Science) kritisiert, dass das Constraint Dreiecksbegriffe nicht verlässlich erfasst (Inhalt nicht gelesen). Die Demo zeigt nur, dass es vom Grad der Nachbarn **im Dreieck** abhängt (Rechenweg oben). | – |
+| **Kausalität** | Ob Makler tatsächlich mehr Erfolg haben, messen diese Netze nicht. Rajkumar u. a. (2022) fanden in randomisierten Experimenten auf LinkedIn einen umgekehrt U-förmigen Zusammenhang zwischen Bindungsstärke (gemeinsame Kontakte) und Stellenvermittlung; wie schwache Bindungen auf Bewerbungen wirkten, war je nach Branche verschieden. Das betrifft die Stärke von Bindungen, nicht das Constraint, und die Demo bildet es **nicht** nach. | – |
+| **Nachbarn im Dreieck** | Das Constraint hängt auch vom Grad der Nachbarn **im Dreieck** ab (Rechenweg oben). | – |
 """
 )
 
@@ -360,7 +360,7 @@ $$H_i = -\sum_b q_b \ln q_b$$
 - Burt, R. S. (2004): *Structural Holes and Good Ideas.* American Journal of Sociology 110(2), 349–399.
 - Borgatti, S. P. (1997): *Structural holes: Unpacking Burt's redundancy measures.* Connections 20(1), 35–38. (Vereinfachte effektive Größe; hier über die Dokumentation von networkx geprüft.)
 - Granovetter, M. S. (1973): *The Strength of Weak Ties.* American Journal of Sociology 78(6), 1360–1380.
-- Onnela, J.-P. u. a. (2007): *Structure and tie strengths in mobile communication networks.* PNAS 104(18), 7332–7336. (Überlappung der Nachbarschaften; die genaue Formel im Original nicht gelesen, hier wie im Text oben umgesetzt.)
+- Onnela, J.-P. u. a. (2007): *Structure and tie strengths in mobile communication networks.* PNAS 104(18), 7332–7336. (Überlappung der Nachbarschaften $O_{ij} = n_{ij} / ((k_i - 1) + (k_j - 1) - n_{ij})$ mit $n_{ij}$ gemeinsamen Nachbarn und den Graden $k_i$, $k_j$; so hier umgesetzt.)
 - Watts, D. J., Strogatz, S. H. (1998): *Collective dynamics of ‘small-world’ networks.* Nature 393, 440–442.
 - Rajkumar, K., Saint-Jacques, G., Bojinov, I., Brynjolfsson, E., Aral, S. (2022): *A causal test of the strength of weak ties.* Science 377, 1304–1310.
         """

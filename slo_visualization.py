@@ -128,7 +128,7 @@ def build_broker(rows):
 
 
 def build_granovetter(rows):
-    """Anteil der Kanten ohne gemeinsamen Nachbarn innerhalb und zwischen den Verbünden und die Güte (AUC) von „keine gemeinsamen Nachbarn sagt: zwischen“."""
+    """Anteil der Kanten ohne gemeinsamen Nachbarn innerhalb und zwischen den Verbünden und die Güte (AUC) von „kleine Überlappung sagt: zwischen“."""
     xs = [f"c = {r['c']}" for r in rows]
     fig = go.Figure()
     fig.add_trace(go.Bar(x=xs, y=[r["zero_inner"] for r in rows], name="Kanten innerhalb ohne gemeinsamen Nachbarn", marker_color=C.COLOR_A,

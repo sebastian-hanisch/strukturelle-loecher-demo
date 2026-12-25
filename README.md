@@ -17,7 +17,7 @@ Die Demo rechnet das **Constraint** und die **effektive Größe** nach Burt am E
 - **Das Constraint ist in den meisten Netzen fast ein Gradmaß.** Das war nicht der Plan („Brückenknoten haben niedriges Constraint, hängt das vom Netztyp ab?“), ist aber der stärkste Befund der Messreihen; die Demo stellt ihn deshalb an den Anfang.
 - **Blätter zählen als Löcher.** Im Makler-Beispiel hat ein Hub mit drei Blättern ein *kleineres* Constraint (0,301) als der Makler zwischen drei Verbünden (0,333). Die Betweenness findet den Makler (0,686, die höchste im Netz), das Constraint findet den Hub.
 - **Eigene Kernroutinen statt Kopien.** Der Einzelplan sah Kopien aus `bridges-demo` und `centrality-demo` vor; die Demo enthält stattdessen kurze eigene Fassungen (Low-Link für die Brücken, Brandes für die Betweenness, Nähe nach Wasserman und Faust), die gegen `networkx` geprüft sind (`tests/test_oracle_strukturelle_loecher.py`). Der Grund: die Originale tragen Ereignisprotokolle für die Anzeige der Schritte, die hier nicht gebraucht werden.
-- **Kritik von 2024 am Constraint** (Dreiecksbegriffe) nur als Randnotiz: Inhalt nicht gelesen, die Demo zeigt an einem Handbeispiel, dass das Constraint vom Grad der Nachbarn **im Dreieck** abhängt (0,611 gegen 0,521 bei sonst gleichem Ego-Netz).
+- **Das Constraint hängt auch vom Grad der Nachbarn im Dreieck ab:** 0,611 gegen 0,521 bei sonst gleichem Ego-Netz (Handbeispiel).
 
 ## Modell
 
@@ -49,9 +49,9 @@ Alle Zahlen stehen in `tests/test_claims.py`. Netze der Messreihen: die acht fes
 | **Wie viel bestimmen Grad und Dreiecke?** | Knoten mit gleichem Grad (3 bis 8) und gleicher Zahl der Dreiecke (161 Gruppen, Verbundnetze): Spannweite des Constraints im Median **0,012**, bei 1,9 % der Gruppen über 0,05 |
 | **Wählen die Maße dieselben Knoten?** (Jaccard der Top-5-%-Mengen: niedriges Constraint gegen hohen Grad / hohe Betweenness) | **Verbünde 0,51 / 0,37**, Hubs am Rand 0,60 / 0,50, Zufall 0,60 / 0,71, Potenzgesetz und skalenfrei 0,85 / 0,71 bzw. 0,85 / 0,85. Gitter 0 (**183** Knoten am Rand gleichauf), Ring 0,71 / 0,50 bei 49 Gleichständen: dort entscheidet die Gleichstandsregel |
 | **Sind Brücken Makler?** (c = 3, damit Zufallsnetze Brücken haben) | Zufallsnetz: im Median **41,5** Brücken, davon nur **7** zwischen Knoten mit mindestens zwei Kontakten; deren Enden stehen beim Constraint im Perzentil **0,52**, beim Grad im Perzentil **0,50** (0 = bester Wert). Verbünde 44,5 / 8,5, 0,51 / 0,49; Potenzgesetz 149 / 28, 0,21 / 0,22; Hubs am Rand (c = 6) 142 / 5, 0,02 / 0,02. **Das Constraint folgt dem Grad, nicht der Brücke.** Barbell: Brückenknoten 0,478, Inneres 0,629 |
-| **Verbinden schwache Bindungen die Verbünde?** (Verbünde, n = 300) | Güte (AUC) von „keine gemeinsamen Nachbarn sagt: Kante zwischen Verbünden“: **0,68 (c = 6), 0,84 (c = 10), 0,96 (c = 16)**. Kanten innerhalb ohne gemeinsamen Nachbarn: 60 %, 25 %, 3,5 %; zwischen den Verbünden 97 %, 88 %, 69 %. Echte Brücken: 0,4 % der Kanten bei c = 6; bei c = 10 in 3 von 8 Netzen eine einzige, bei c = 16 keine |
+| **Verbinden schwache Bindungen die Verbünde?** (Verbünde, n = 300) | Güte (AUC) von „kleine Überlappung sagt: Kante zwischen Verbünden“: **0,68 (c = 6), 0,84 (c = 10), 0,96 (c = 16)**. Kanten innerhalb ohne gemeinsamen Nachbarn: 60 %, 25 %, 3,5 %; zwischen den Verbünden 97 %, 88 %, 69 %. Echte Brücken: 0,4 % der Kanten bei c = 6; bei c = 10 in 3 von 8 Netzen eine einzige, bei c = 16 keine |
 | **Wenige Abkürzungen oder viele?** (Watts–Strogatz, n = 300, k = 6) | β = 0: Pfadlänge **25,4**, Clustering 0,60, Constraint 0,378. **β = 0,01: Pfadlänge 12,1, Clustering 0,59.** β = 0,1: 4,8 und 0,44 (12 % der Kanten ohne gemeinsamen Nachbarn). β = 1: 3,4 und 0,016, **92 %** ohne gemeinsamen Nachbarn, Constraint 0,19 |
-| **Erfahren Makler Neuigkeiten früher?** (SI, 40 Quellen × 3 Läufe) | Ja, aber großenteils über den Grad: bei festem Grad bleibt vom Constraint im Zufalls-, BA- und Hubs-Netz nichts (−0,01 / −0,28 / 0,04). Rangkorrelation Ankunftszeit ~ Constraint **0,64 bis 0,89** in allen 5 Netztypen. **Aber die Nähe sagt es in 4 von 5 Typen besser voraus** (−0,84 bis −0,95; nur in „Hubs am Rand“ ist das Constraint mit 0,86 gleichauf mit dem Grad −0,87). Bei fester Nähe bleibt vom Constraint ein Rest von 0,08 bis 0,49 |
+| **Erfahren Makler Neuigkeiten früher?** (SI, 40 Quellen × 3 Läufe) | Ja, in allen 5 Netztypen: Rangkorrelation Ankunftszeit ~ Constraint **0,64 bis 0,89**. Bei festem Grad bleibt davon (partielle Rangkorrelation) im Zufallsnetz −0,01, bei „Hubs am Rand“ 0,04, im Verbundnetz 0,15, im BA-Netz −0,28 (Vorzeichen umgekehrt) und im Ring 0,61. **Die Nähe sagt die Ankunftszeit in 4 von 5 Typen besser voraus** (−0,89 bis −0,95); bei „Hubs am Rand“ liegt das Constraint (0,86) vor der Nähe (−0,84) und gleichauf mit dem Grad (−0,87). Bei fester Nähe bleibt vom Constraint ein Rest von 0,08 bis 0,49 |
 | **Haben Makler eine vielfältigere Nachbarschaft?** (Verbünde, n = 300, c = 10) | Bei festem Grad: partielle Rangkorrelation Entropie ~ Constraint **−0,54**; die Entropie hängt mit dem Grad nur schwach zusammen (0,18), mit dem Constraint stärker (−0,34); Zahl der Verbünde ~ effektive Größe 0,48 |
 | **Makler-Beispiel** (19 Knoten) | Makler (Knoten 15): Constraint **0,333**, effektive Größe 3, Betweenness **0,686** (höchste im Netz). Hub mit drei Blättern (Knoten 4): Constraint **0,301**, effektive Größe 5,29. Das Constraint bevorzugt den Hub |
 | **Link-Netz mit allen Seiten** (350 Knoten, 2 374 Kanten) | **Keine Brücke**, mittleres Clustering 0,94; Constraint ~ Grad −0,91; Startseite und Kontaktseite sind mit 348 Knoten verlinkt (Betweenness 0,42, Constraint 0,066); niedrigstes Constraint (Grad ≥ 2): konzepte-spieltheorie.html mit 0,055 (Grad 65) |
@@ -69,7 +69,7 @@ Alle Zahlen stehen in `tests/test_claims.py`. Netze der Messreihen: die acht fes
 | H5 | Makler nach Constraint, Betweenness und Grad sind verschiedene Knoten | ⚠ nur in Verbünden und (unscharf) bei Hubs am Rand |
 | H6 | Schwache Bindungen verbinden Verbünde | ⚠ nur bei genug Dreiecken (AUC 0,68 → 0,96) |
 | H7 | Wenige Abkürzungen verkürzen die Wege, ohne die Dreiecke zu zerstören | ✅ |
-| H8 | Makler erfahren Information früher | ✅, aber die Nähe sagt es besser voraus |
+| H8 | Makler erfahren Information früher | ✅, aber die Nähe sagt es in 4 von 5 Netztypen besser voraus |
 | H9 | Makler haben eine vielfältigere Nachbarschaft | ✅ (bei festem Grad) |
 | H10 | Im Link-Netz zeigen sich Makler | ⚠ nur ohne die Navigationsseiten |
 
@@ -80,8 +80,7 @@ Alle Zahlen stehen in `tests/test_claims.py`. Netze der Messreihen: die acht fes
 - **Synthetische Netze mit geplanten Verbünden.** Die Zahlen gelten für diese Netztypen bei diesen Größen (Median über feste Netze), nicht für beliebige Netze. Das Link-Netz ist ein Sonderfall (Navigationsregeln statt Beziehungen).
 - **Rangkorrelationen bei vielen gleichen Graden** (Gitter, Ring) sind unscharf, die Top-5-%-Mengen hängen dort an Gleichständen; die App meldet es und urteilt in diesem Fall nicht („Die Maße trennen hier nicht“).
 - **Ausbreitung: SI mit gleicher Wahrscheinlichkeit.** Der Informationsvorsprung ist ein Modellbefund, kein Beleg für echte Nachrichten.
-- **Keine Kausalität.** Dass Makler tatsächlich mehr Erfolg haben, zeigen nur Experimente an echten Personen (z. B. Rajkumar u. a. 2022: umgekehrt U-förmiger Zusammenhang zwischen Bindungsstärke und Stellenvermittlung auf LinkedIn, abhängig von der Branche); die Demo bildet das nicht nach.
-- **Die genaue Formel der Überlappung** wurde im Original (Onnela u. a. 2007) nicht gelesen; die Umsetzung folgt der in der Literatur üblichen Fassung (gemeinsame Kontakte geteilt durch alle Kontakte beider Enden ohne sie selbst) und ist gegen die Mengenformel geprüft.
+- **Keine Kausalität.** Ob Makler tatsächlich mehr Erfolg haben, messen diese Netze nicht. Rajkumar u. a. (2022) fanden in randomisierten Experimenten auf LinkedIn einen umgekehrt U-förmigen Zusammenhang zwischen Bindungsstärke (gemeinsame Kontakte) und Stellenvermittlung; wie schwache Bindungen auf Bewerbungen wirkten, war je nach Branche verschieden. Das betrifft die Stärke von Bindungen, nicht das Constraint, und die Demo bildet es nicht nach.
 
 ## Verifikation
 
@@ -90,7 +89,6 @@ Alle Zahlen stehen in `tests/test_claims.py`. Netze der Messreihen: die acht fes
 - **Netze:** gültig in allen Ecken der Regler, deterministisch je Seed (auch über Prozesse mit verschiedenem Hash-Seed), Makler-Beispiel, Link-Netz mit und ohne Navigationsseiten, Watts–Strogatz.
 - **Verdikte:** jede Schwelle und jede Zahl im Text an von Hand gesetzten Werten (`tests/test_verdicts.py`), Randfälle in `tests/test_edge_cases.py`.
 - **Befunde:** jede Zahl dieser README in `tests/test_claims.py`.
-- **Mutationsprüfung des Kerns** (`slo_algorithm.py`, 175 Stellen): nach Ergänzung von Tests keine Überlebenden; 16 Stellen sind als äquivalent festgehalten (z. B. Sicherheitsobergrenze der Ausbreitungsschleife, `a < b` bei Kanten ohne Schleifen), vier Mutanten laufen in Endlosschleifen (Zeitüberschreitung). Zustand in `tests/mutation_state.json`.
 - **Presets:** vollständig, Werte innerhalb der Reglergrenzen, jeder Preset-Knoten existiert, Standard-Preset gleich Standardeinstellung.
 - **Oberfläche:** AppTest-Rauchtest (jeder Button, jeder Regler am Minimum und Maximum, jeder Netztyp mit jedem Maß, Permalink, alle fünf Experimente) und Footer-Test.
 - **Layout:** Schnellstart oben in der Seitenleiste, fester Kopf, aktives Preset hervorgehoben; jede Änderung eines Reglers hebt die Markierung auf (`tests/test_layout.py`).
@@ -119,7 +117,6 @@ Alle Zahlen stehen in `tests/test_claims.py`. Netze der Messreihen: die acht fes
 
 - **Gewichtetes und gerichtetes Constraint** (gelber Ausbau): eigene Frage mit eigener Datenlage.
 - **Kausale Tests** (Umgekehrt-U nach Rajkumar u. a.): nur genannt, nicht nachgestellt; dafür braucht es Experimente an echten Personen.
-- **Nachbildung der Kritik von 2024** am Constraint: Inhalt nicht gelesen.
 - **Weitere Maße für Makler** (Burt-Effizienz, Brokerage-Rollen nach Gould und Fernandez): würden den Blick auf drei Maße und eine Frage verwässern.
 - **Ausbreitungsmodelle jenseits SI** (Schwellenmodelle, Eindämmung): kommen in den Stücken 5 bis 7 der Reihe.
 

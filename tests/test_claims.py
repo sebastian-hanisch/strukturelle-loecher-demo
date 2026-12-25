@@ -147,10 +147,12 @@ def test_the_news_arrive_earlier_at_low_constraint_but_closeness_predicts_better
     tc = {C.T_RANDOM: 0.89, C.T_COMMUNITIES: 0.83, C.T_BA: 0.64, C.T_RING: 0.71, C.T_HUBS: 0.86}
     tl = {C.T_RANDOM: -0.95, C.T_COMMUNITIES: -0.90, C.T_BA: -0.92, C.T_RING: -0.89, C.T_HUBS: -0.84}
     pl = {C.T_RANDOM: 0.18, C.T_COMMUNITIES: 0.30, C.T_BA: 0.49, C.T_RING: 0.08, C.T_HUBS: 0.44}
+    pg = {C.T_RANDOM: -0.01, C.T_COMMUNITIES: 0.15, C.T_BA: -0.28, C.T_RING: 0.61, C.T_HUBS: 0.04}       # bei festem Grad
     for typ in tc:
         assert rows[typ]["t_c"] == pytest.approx(tc[typ], abs=0.04), typ
         assert rows[typ]["t_l"] == pytest.approx(tl[typ], abs=0.04), typ
         assert rows[typ]["pc_l"] == pytest.approx(pl[typ], abs=0.07), typ
+        assert rows[typ]["pc_d"] == pytest.approx(pg[typ], abs=0.07), typ
     assert rows[C.T_HUBS]["t_d"] == pytest.approx(-0.87, abs=0.04) and rows[C.T_RING]["t_d"] == pytest.approx(-0.50, abs=0.06) and rows[C.T_RING]["pc_d"] == pytest.approx(0.61, abs=0.06)
     kind, text = ev.verdict_arrival(list(rows.values()))
     assert "in 5 von 5 Netztypen früher" in text and "0,64 bis 0,89" in text and "in 4 von 5 Netztypen besser voraus" in text and "0,08 bis 0,49" in text
