@@ -120,6 +120,17 @@ Weiter unten: fünf Experimente (**🔬**), der Abschnitt **🚧 Wo die Annahmen
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/makler-im-netz-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Manche Betriebe oder Menschen sitzen zwischen Gruppen, die einander nicht kennen. Die fehlenden Verbindungen zwischen ihren Kontakten heißen **strukturelle Löcher**, und wer an vielen solchen Löchern sitzt, gilt als Makler. Der Soziologe Ronald Burt misst das mit einer Zahl, dem **Constraint**: Sie ist klein, wenn jemand viele Kontakte hat, die sich untereinander nicht kennen. Die Demo rechnet diese Zahl Schritt für Schritt vor und vergleicht sie mit einfacheren Zahlen. In den meisten erzeugten Netzen ordnet sie die Knoten ähnlich wie die bloße Zahl der Kontakte. Auch Kontakte, die sonst niemanden kennen, zählen bei ihr als Löcher. Das ist ein einfaches Modell und kein Nachweis über echte Karrieren.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/makler-im-netz-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So lesen Sie die Maße", expanded=True):
     st.markdown(
         """
@@ -319,6 +330,27 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/makler-im-netz-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben ist ein ungerichtetes, ungewichtetes Netz. Gesucht ist für jeden Knoten $i$ ein Maß dafür, wie stark er in seine Nachbarschaft eingebunden ist (das Constraint $C_i$), und wie dieses Maß zu einfacheren Maßen wie dem Grad steht.
+
+| Symbol | Bedeutung |
+|---|---|
+| $N(i)$, $d_i$ | Kontakte des Knotens $i$ und ihre Zahl (Grad) |
+| $i$, $j$, $q$ | betrachteter Knoten, ein Kontakt von ihm, ein gemeinsamer Kontakt |
+| $p_{ij}$ | Anteil, den der Knoten $i$ dem Kontakt $j$ zuteilt |
+| $C_i$ | Constraint des Knotens $i$ nach Burt (klein heißt viele Löcher) |
+| $\mathrm{ES}_i$, $t_i$ | effektive Größe; Zahl der Kanten zwischen den Kontakten von $i$ |
+| $O_{ij}$ | Überlappung der Nachbarschaften an der Kante zwischen $i$ und $j$ |
+| $\rho_{xy}$, $\rho_{xy \cdot z}$ | Rangkorrelation zweier Größen $x$ und $y$; dieselbe bei festgehaltenem $z$ |
+| $S_+$, $S_-$ | Wert eines zufällig gezogenen Positiv- bzw. Negativfalls (bei der AUC) |
+| $H_i$, $q_b$ | Entropie der Nachbarschaft; Anteil der Kontakte im Verbund $b$ |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/makler-im-netz-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Anteil eines Kontakts.** Für den Knoten $i$ mit Kontakten $N(i)$ und Grad $d_i$ ist (ungewichtet)
